@@ -1,9 +1,18 @@
 import './assets/main.css'
 
-import { createApp } from 'vue'
+import { ViteSSG } from 'vite-ssg'
 import App from './App.vue'
+import Index from './pages/Index.vue'
 import i18n from './i18n'
 
-const app = createApp(App)
-app.use(i18n)
-app.mount('#app')
+const routes = [
+  { path: '/', component: Index },
+]
+
+export const createApp = ViteSSG(
+  App,
+  { routes },
+  ({ app }) => {
+    app.use(i18n)
+  },
+)

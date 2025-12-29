@@ -6,7 +6,7 @@ const messages = { en, tr }
 
 const i18n = createI18n({
     legacy: false,
-    locale: localStorage.getItem('lang') || 'en',
+    locale: typeof localStorage !== 'undefined' ? localStorage.getItem('lang') || 'en' : 'en',
     fallbackLocale: 'en',
     messages
 })
